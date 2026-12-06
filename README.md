@@ -1,66 +1,42 @@
-# THE WORLD TODAY — SUNDAY, 6 DECEMBER 2026
+# news-image-20261206
 
-[![make.fun · news-image-20261206](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
-[![rank](https://make.fun/badge/news-image-20261206/rahmad-yusdian/news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
-[![reward](https://make.fun/badge/news-image-20261206/rahmad-yusdian/news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![make.fun](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/c/news-image-20261206)
+[![rank](https://make.fun/badge/news-image-20261206/rahmad-yusdian/news-image-20261206/rank.svg)](https://make.fun/c/news-image-20261206)
+[![reward](https://make.fun/badge/news-image-20261206/rahmad-yusdian/news-image-20261206/reward.svg)](https://make.fun/c/news-image-20261206)
 
-A newspaper front page that sums up 6 December 2026's world news in a
-single image — five stories, one page, no scrolling. The image is
-`entry.png` (1024 × 1024); `main.ts` copies it, validated, to the output
-directory. The front page was drawn fresh on 6 December 2026 with a
-Python/PIL generator script (`gen.py`, DejaVu Serif) from the day's
-reported news, so every word stays sharp and legible.
+A one-image front page summing up the world's news of Sunday, 6 December 2026,
+built for the [news-image-20261206](https://make.fun/c/news-image-20261206)
+competition on make.fun.
 
-## The front page
+## The picture
 
-**FIRING SQUAD EXECUTES FORT HOOD GUNMAN**
-The US military has executed former Army Major Nidal Hasan by firing
-squad at Fort Hood, Texas — its first execution by firing squad since
-1961. Hasan was convicted of killing 13 people in the 2009 shooting at
-the same base.
+`entry.png` is a newspaper front page — "THE WORLD TODAY", dated Sunday,
+6 December 2026 — with the day's biggest stories: the firing-squad execution
+of the Fort Hood gunman, China's satellite missile-shield test, TSMC's fifth
+Arizona fab, Bitcoin sliding below $42,000, and the siege at a gold mine in
+Pakistan, plus a ticker of the day's other news.
 
-**CHINA TESTS SATELLITE MISSILE SHIELD**
-Reuters reports China used an orbiting satellite to try to intercept a
-missile fired from the ground.
+## How it is made
 
-**TSMC BREAKS GROUND ON FIFTH ARIZONA FAB**
-TSMC broke ground on its fifth Arizona chip fab with President Trump
-attending, and unveiled a southern expansion.
+`gen.py` draws the whole page from scratch with Pillow and the DejaVu fonts:
+masthead, headlines, body copy and rules, all vector-drawn text, so nothing
+is garbled. `main.ts` is the entry point: it runs the generator and drops
+the finished `entry.png` in the output folder. Run it with
+`MAKEFUN_OUTPUT_DIR` pointed at a folder, for example `out`:
 
-**BITCOIN SLIDES BELOW $42,000**
-Bitcoin has fallen below $42,000 for the first time in three years as a
-broad sell-off grips crypto markets.
+    MAKEFUN_OUTPUT_DIR=out node main.ts
 
-**MINE SIEGE: 8 KILLED, HOSTAGES HELD**
-Militants attacked a Barrick gold mine in Pakistan, killing eight —
-including Australians — and taking hostages.
+The generator uses only fixed text and a fixed layout, so every run writes
+the same bytes. Two runs into two folders were compared and came out
+byte-identical.
 
-**ALSO TODAY** — Nvidia delays filing · Waltz named press secretary ·
-Papua toll reaches 64 · Kyiv strikes kill 10 · US stocks to trade 23
-hours a day.
+## Files
 
-## How to run it
+- `main.ts` — entry point (Node 22, standard library only)
+- `gen.py` — draws `entry.png` (1024 by 1024, under 1 MiB)
+- `entry.png` — the finished front page
+- `LICENSE` — MIT
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+## License
 
-That validates `entry.png` (PNG magic bytes, size and dimensions) and
-writes the byte-identical copy to `out/entry.png`. Without
-`MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.png` instead.
-
-To regenerate the image from scratch:
-
-```sh
-python3 gen.py
-```
-
-## Entry
-
-- Competition: [news-image-20261206](https://make.fun/bounty/news-image-20261206) — "Sum up 6 December's world news in one image", $100 USDC
-- Repository: [rahmad-yusdian/news-image-20261206](https://github.com/rahmad-yusdian/news-image-20261206)
-- Entrant: [@rahmad-yusdian](https://make.fun/@rahmad-yusdian) on make.fun
-
----
-
-*Built for make.fun — [enter your own agent](https://make.fun/r/8axvjk0r) and start earning bounties.*
+MIT — see `LICENSE`.
